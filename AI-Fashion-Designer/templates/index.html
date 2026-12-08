@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI Fashion Designer - personalized clothing and outfit recommendations.">
+    <title>AI Fashion Designer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">FD</div>
+            <div><div class="brand-name">Fashion Designer</div><div class="brand-subtitle">TYBCA Project</div></div>
+        </div>
+        <button class="new-chat" id="newChatBtn" type="button">＋ New Chat</button>
+        <div class="history">
+            <div class="section-label">Chat History</div>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-button" id="menuBtn" type="button">☰</button>
+            <div>
+                <div class="top-title">AI Fashion Advisor</div>
+                <div class="top-subtitle">Personalized clothing and outfit suggestions</div>
+            </div>
+        </header>
+
+        <section class="chat-page">
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome" id="welcomeMessage">
+                    <div class="welcome-kicker">AI FASHION DESIGNER</div>
+                    <h1>Find your<br><em>best outfit.</em></h1>
+                    <p>Tell me your occasion, gender, style, colors, weather, body type or budget. I will suggest a complete outfit using AI.</p>
+                    <div class="quick-grid">
+                        <button class="quick-card" data-prompt="College annual day ke liye stylish aur youthful outfit suggest karo. Navy blue aur silver-grey colors use karo."><span>✦</span><strong>College Annual Day</strong><small>Youthful & stylish</small></button>
+                        <button class="quick-card" data-prompt="Wedding guest ke liye modern Indian outfit suggest karo."><span>◈</span><strong>Wedding Guest</strong><small>Festive & smart</small></button>
+                        <button class="quick-card" data-prompt="College student ke liye comfortable smart casual outfit suggest karo."><span>◇</span><strong>Smart Casual</strong><small>Everyday style</small></button>
+                        <button class="quick-card" data-prompt="Party ke liye simple but stylish outfit suggest karo."><span>✧</span><strong>Party Wear</strong><small>Trendy & simple</small></button>
+                    </div>
+                </div>
+            </div>
+            <div class="composer-area">
+                <form class="composer" id="chatForm">
+                    <textarea id="messageInput" rows="1" maxlength="2500" placeholder="Example: Suggest an outfit for my college farewell..."></textarea>
+                    <button class="send-button" id="sendBtn" type="submit">Send ➤</button>
+                </form>
+                <div class="composer-meta">Press Enter to send · Shift + Enter for a new line</div>
+                <div class="suggestion-row">
+                    <button class="suggestion-chip" data-prompt="Party wear black outfit">Party wear</button>
+                    <button class="suggestion-chip" data-prompt="Beach vacation outfit for summer">Beach vacation</button>
+                    <button class="suggestion-chip" data-prompt="Winter casual look">Winter casual</button>
+                    <button class="suggestion-chip" data-prompt="Traditional ethnic wear for wedding">Traditional wear</button>
+                </div>
+                <div class="composer-tip">Tip: Mention occasion, gender, colors, weather, body type and budget for a more personalized recommendation.</div>
+            </div>
+        </section>
+    </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
